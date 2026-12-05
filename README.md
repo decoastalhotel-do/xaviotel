@@ -22,13 +22,15 @@ The site is a static export (`output: 'export'`); no Node server is needed. To p
 
 `npm audit` currently reports zero vulnerabilities.
 
-## Demo deployment (Cloudflare Pages)
+## Demo deployment (Cloudflare Workers static assets)
 
-1. Push this folder to a GitHub repository. The raw photo folders and duplicate root icons are ignored by Git; only the files needed to build are committed.
-2. In Cloudflare, go to **Workers & Pages → Create → Pages → Connect to Git** and select the repo and branch.
-3. Build settings: framework preset **None**, build command `npm run build`, build output directory `out`, root directory `/`.
-4. Set build-time environment variables: `NEXT_PUBLIC_SITE_URL=https://<your-subdomain>.pages.dev` (or your custom domain) and `NODE_VERSION=22` (Next 16 requires Node ≥20.9). Without the site URL, canonical URLs, sitemap, robots.txt, JSON-LD and social preview URLs point at `localhost`.
+1. Push this folder to a GitHub repository. Raw source photos and duplicate root icons are ignored by Git; only build inputs are committed.
+2. `wrangler.jsonc` declares the Worker name `xaviotel` and serves `./out` as static assets; no OpenNext/SSR is used.
+3. In Cloudflare, create a Worker project connected to Git with root directory `/`, build command `npm run build`, deploy command `npx wrangler deploy`, and Node 22 (`.nvmrc`).
+4. Set build-time environment variable `NEXT_PUBLIC_SITE_URL=https://<your-domain>` (or your custom domain). Without it, canonical URLs, sitemap, robots.txt, JSON-LD and social preview URLs point at `localhost`.
 5. Deploy and check `/`, `/robots.txt` and `/sitemap.xml`.
+
+Alternative (Cloudflare Pages): build command `npm run build`, build output directory `out`, deploy command empty.
 
 ## Configuration
 

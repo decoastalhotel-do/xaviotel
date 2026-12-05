@@ -7,7 +7,6 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, Menu, MessageCircle, Phone, X } from 'lucide-react'
 import { navLinks, siteConfig, whatsappUrl } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
-import logo from '../public/images/brand/logo.webp'
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false)
@@ -80,8 +79,10 @@ export function SiteHeader() {
           onClick={() => setMenuOpen(false)}
         >
           <Image
-            src={logo}
+            src="/logo.png"
             alt=""
+            width={1024}
+            height={1536}
             priority
             className="h-11 w-auto opacity-95 transition-opacity duration-300 group-hover:opacity-100"
           />

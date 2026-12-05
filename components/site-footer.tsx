@@ -7,7 +7,6 @@ import {
   Phone,
 } from 'lucide-react'
 import { navLinks, siteConfig, whatsappUrl } from '@/lib/site-config'
-import logo from '../public/images/brand/logo.webp'
 
 export function SiteFooter() {
   return (
@@ -21,8 +20,10 @@ export function SiteFooter() {
               aria-label="Back to top"
             >
               <Image
-                src={logo}
+                src="/logo.png"
                 alt=""
+                width={1024}
+                height={1536}
                 className="h-28 w-auto opacity-95 transition-opacity duration-300 group-hover:opacity-100"
               />
               <span>

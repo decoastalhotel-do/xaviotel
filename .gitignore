@@ -45,3 +45,4 @@ yarn-error.log*
 /favicon-32.png
 /favicon.ico
 /logo.png
+!/public/logo.png
