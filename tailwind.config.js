@@ -1,29 +1,58 @@
 /** @type {import('tailwindcss').Config} */
-export default {
-  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+module.exports = {
+  content: [
+    './app/**/*.{ts,tsx}',
+    './components/**/*.{ts,tsx}',
+    './lib/**/*.{ts,tsx}',
+  ],
   theme: {
     extend: {
       colors: {
-        ink: '#0E0E12',
-        'ink-deep': '#0A0A0F',
-        cream: '#F6EFE4',
-        sand: '#EDE3D3',
-        gold: '#C8A25B',
-        'gold-dark': '#8A6A2E',
-        violet: '#6D4AFF',
+        ink: {
+          DEFAULT: '#111917',
+          soft: '#18231f',
+          deep: '#0a100e',
+        },
+        cream: {
+          DEFAULT: '#f4efe5',
+          light: '#faf7f0',
+          dark: '#e8dfd0',
+        },
+        sand: '#ddd0bb',
+        gold: {
+          DEFAULT: '#c6a15b',
+          light: '#e4cc95',
+          dark: '#9c7937',
+        },
+        rust: '#b86643',
+        mist: '#a9b2ab',
       },
       fontFamily: {
-        serif: ['"Playfair Display"', 'Georgia', 'Cambria', 'serif'],
-        sans: ['"DM Sans"', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+        sans: ['var(--font-manrope)', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-cormorant)', 'Georgia', 'serif'],
       },
-      boxShadow: {
-        soft: '0 20px 60px -20px rgba(14,14,18,0.35)',
-        glow: '0 25px 70px -25px rgba(200,162,91,0.45)',
-        card: '0 10px 40px -12px rgba(14,14,18,0.18)',
+      maxWidth: {
+        shell: '1320px',
       },
-      backgroundImage: {
-        'gold-gradient': 'linear-gradient(135deg, #DCBC80 0%, #C8A25B 45%, #A9833F 100%)',
-        'violet-glow': 'radial-gradient(circle at 70% 30%, rgba(109,74,255,0.18), transparent 55%)',
+      letterSpacing: {
+        widest: '0.22em',
+      },
+      transitionTimingFunction: {
+        'out-expo': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+      keyframes: {
+        marquee: {
+          from: { transform: 'translateX(0)' },
+          to: { transform: 'translateX(-50%)' },
+        },
+        'soft-pulse': {
+          '0%, 100%': { opacity: '0.35' },
+          '50%': { opacity: '0.8' },
+        },
+      },
+      animation: {
+        marquee: 'marquee 28s linear infinite',
+        'soft-pulse': 'soft-pulse 2.4s ease-in-out infinite',
       },
     },
   },

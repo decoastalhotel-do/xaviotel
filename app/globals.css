@@ -1,0 +1,160 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-serif;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: #c6a15b;
+    color: #111917;
+  }
+
+  :focus-visible {
+    outline: 2px solid #c6a15b;
+    outline-offset: 4px;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+  }
+
+  input[type='date']::-webkit-calendar-picker-indicator {
+    opacity: 0.55;
+  }
+
+  dialog::backdrop {
+    background: rgba(8, 14, 12, 0.78);
+    backdrop-filter: blur(6px);
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-shell px-5 sm:px-8 lg:px-12;
+  }
+
+  .section-pad {
+    @apply py-20 sm:py-28 lg:py-32;
+  }
+
+  .eyebrow {
+    @apply font-sans text-[0.68rem] font-semibold uppercase tracking-widest;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-[0.68rem] font-semibold uppercase tracking-[0.18em] transition duration-300 ease-out-expo;
+  }
+
+  .btn-gold {
+    @apply btn bg-gold text-ink hover:bg-gold-light;
+  }
+
+  .btn-outline-light {
+    @apply btn border border-cream/35 text-cream hover:border-gold hover:text-gold;
+  }
+
+  .btn-outline-dark {
+    @apply btn border border-ink/25 text-ink hover:border-ink hover:bg-ink hover:text-cream;
+  }
+
+  .field {
+    @apply w-full rounded-none border-0 border-b border-ink/20 bg-transparent px-0 py-3 text-sm text-ink placeholder:text-ink/35 focus:border-gold focus:outline-none focus:ring-0;
+  }
+
+  .field-label {
+    @apply mb-1 block text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-ink/55;
+  }
+
+  .image-frame {
+    @apply relative overflow-hidden bg-ink/10;
+  }
+
+  .link-arrow {
+    @apply inline-flex items-center gap-2 text-[0.68rem] font-semibold uppercase tracking-[0.18em] transition-colors duration-300 hover:text-gold;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .text-shadow-soft {
+    text-shadow: 0 2px 24px rgba(8, 14, 12, 0.35);
+  }
+
+  .vertical-text {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+}
+
+dialog {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: none;
+  max-height: none;
+}
+
+dialog[open] {
+  animation: dialog-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
