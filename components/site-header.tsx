@@ -7,7 +7,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, Menu, MessageCircle, Phone, X } from 'lucide-react'
 import { navLinks, siteConfig, whatsappUrl } from '@/lib/site-config'
 import { cn } from '@/lib/utils'
-import logo from '../logo.png'
+import logo from '../public/images/brand/logo.webp'
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false)

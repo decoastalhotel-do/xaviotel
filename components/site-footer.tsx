@@ -7,7 +7,7 @@ import {
   Phone,
 } from 'lucide-react'
 import { navLinks, siteConfig, whatsappUrl } from '@/lib/site-config'
-import logo from '../logo.png'
+import logo from '../public/images/brand/logo.webp'
 
 export function SiteFooter() {
   return (
