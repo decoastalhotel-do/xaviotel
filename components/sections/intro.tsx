@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react'
 import { hotelImages } from '@/lib/images'
 import { Reveal } from '@/components/ui/reveal'
 import { SectionHeading } from '@/components/section-heading'
+import { PromoFilm } from '@/components/promo-film'
 
 const facts = [
   { label: 'Rooms & suites', value: 'Three tiers' },
@@ -118,6 +119,8 @@ export function Intro() {
             </div>
           </div>
         </div>
+
+        <PromoFilm />
       </div>
     </section>
   )
