@@ -23,14 +23,14 @@ export function PromoFilm() {
           </h3>
         </div>
         <p className="text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-ink/40">
-          00:57 · Sound on
+          00:53 · Sound on
         </p>
       </div>
 
       <div className="image-frame group relative mt-8 aspect-video bg-ink">
         <video
           ref={videoRef}
-          src="/video/Xavi_Hotel_Promo_whatsapp.mp4"
+          src="/video/Xavi_Hotel_Promo_v2_whatsapp.mp4"
           poster="/images/film-poster.webp"
           controls={started}
           playsInline
